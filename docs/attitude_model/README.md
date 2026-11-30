@@ -108,8 +108,8 @@ the examples in [`docs/field_rotation_rate/README.md`](../field_rotation_rate/RE
   *around the target in a gnomonic projection (great circles are straight lines), in the body frame of the final*
   *attitude (+V3 up, +V2 left). The aperture's offset from V1 splits into a V3 part along V1's great circle to the Sun*
   *and a V2 part across it. At nominal roll, V3 points along the great circle to the Sun, so the PA change is the*
-  *angle at which the great circles from V1 and from the target meet at the Sun. In the shaded right triangle*
-  *In the shaded right triangle, the side opposite the Sun is |V2Ref| and the hypotenuse is tan ε, so sin ΔPA = |V2Ref|/tan ε.*
+  *angle at which the great circles from V1 and from the target meet at the Sun. In the shaded right triangle, the*
+  *side opposite the Sun is |V2Ref| and the hypotenuse is tan ε, so sin ΔPA = |V2Ref|/tan ε.*
 
 * **Field of regard.** V1 is displaced toward the Sun by V3Ref, so the Sun angle of V1 is the target's minus 0.234°.
   The target's FOR becomes 54.23° ≤ ε ≤ 126.23°, which moves the window edges by ≈ 0.24 day near the ecliptic.
@@ -257,6 +257,15 @@ attitude in the barycentric coordinate frame, by removing the aberration at the 
 * **Frame of the result.** The apparent-frame PA_V3, as in the CGI headers, differs from the PA_V3 in the barycentric coordinate frame by up to 21″ × tan |Dec|.
 * **Field of regard.** The apparent Sun angle differs from the geometric one by ≤ 21″ (0.006°), about 8–9 minutes of
   FOR-edge timing.
+
+  ![Geometry of the velocity-aberration PA rotation](velocity_aberration_pa_geometry.png)
+
+  *Made with `tools/velocity_aberration_diagram.py`, for δ = 40°, with the aberration shift exaggerated. (a) Aberration*
+  *moves the apparent direction by β⊥, the part of β = v/c perpendicular to the line of sight; its East component on*
+  *the sky is β · ê. (b) The cone tangent to the sphere along the field's declination has slant length 1/tan δ from*
+  *the field to its apex. (c) Unrolled, the cone is the local sky around the field, with the meridians meeting at the*
+  *apex. An East shift s turns local North by s tan δ while the detector keeps its orientation, so the PA in the*
+  *apparent frame differs by ΔPA ≈ (β · ê) tan δ.*
 
 ### 5.2 Implementation
 
